@@ -13,10 +13,10 @@ name = "hdx-scraper-acled"
 dynamic = ["version"]
 requires-python = ">=3.13"
 dependencies = [
-  "hdx-python-api>=6.6.5",
-  "hdx-python-pipelineutils>=0.0.7",
-  "hdx-python-country>=4.2.2",
-  "hdx-python-utilities>=4.2.0",
+  "hdx-python-api>=6.8.0",
+  "hdx-python-pipelineutils>=0.0.8",
+  "hdx-python-country>=4.3.2",
+  "hdx-python-utilities>=4.2.8",
   "pandas",
 ]
 readme = "README.md"

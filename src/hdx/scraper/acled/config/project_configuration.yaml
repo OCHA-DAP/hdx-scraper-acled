@@ -14,6 +14,108 @@ sheets:
   - "HRP_1"
   - "HRP_2"
 
+# Places not to match by name. The only Butaganzwa in the global p-codes is
+# BDI.001.001 in Buhumuza, which is the one from Ruyigi, not the one from Kayanza.
+pcode_exclude:
+  - "BDI|Kayanza|Butaganzwa"
+
+# Match on names only as source p-codes are from older CODs, where they are for
+# other places eg. MZ01 is Cabo Delgado in the source but Niassa in the global
+# p-codes, and ML0701 is Ansongo in the source but Gao in the global p-codes
+matching_exceptions:
+  - "MLI"
+  - "MOZ"
+
+# Source names that differ from those in the global p-codes
+admin_name_mappings:
+  1:
+    "MLI|Tombouctou": "MLI.006"  # Timbuktu
+    "MOZ|Maputo City": "MOZ.011"  # Cidade de Maputo
+  2:
+    "MLI|Abeibara": "MLI.008.002"  # Abelbara
+    "MLI|Bafoulabe": "MLI.001.002"  # Bafoulebe
+    "MLI|Gourma-Rharous": "MLI.006.005"  # Rharous
+    # Soumpi. Operational presence has the name Niafunké with this p-code
+    "MLI|Niafunke": "MLI.006.004"
+    "MLI|Tombouctou": "MLI.006.001"  # Timbuktu
+    # Now in regions that were split from the source's region
+    "MLI.001|Diema": "MLI.011.002"
+    "MLI.001|Kita": "MLI.012.001"
+    "MLI.001|Nioro": "MLI.011.001"
+    "MLI.002|Dioila": "MLI.013.001"
+    "MLI.002|Nara": "MLI.014.001"
+    "MLI.003|Bougouni": "MLI.015.001"
+    "MLI.003|Kolondieba": "MLI.015.003"
+    "MLI.003|Koutiala": "MLI.016.001"
+    "MLI.003|Yanfolila": "MLI.015.002"
+    "MLI.003|Yorosso": "MLI.016.002"
+    "MLI.004|San": "MLI.017.001"
+    "MLI.004|Tominian": "MLI.017.002"
+    "MLI.005|Bandiagara": "MLI.019.001"
+    "MLI.005|Bankass": "MLI.019.003"
+    "MLI.005|Douentza": "MLI.018.001"
+    "MLI.005|Koro": "MLI.019.002"
+    "MOZ|Chimoio": "MOZ.006.001"  # Cidade de Chimoio
+    "MOZ|Inhambane": "MOZ.008.001"  # Cidade de Inhambane
+    "MOZ|Lichinga": "MOZ.001.001"  # Cidade de Lichinga
+    "MOZ|Mandlakaze": "MOZ.009.009"  # Mandlakazi
+    "MOZ|Maxixe": "MOZ.008.010"  # Cidade da Maxixe
+    "MOZ|Nacala": "MOZ.003.017"  # Nacala Porto
+    "MOZ|Nampula": "MOZ.003.001"  # Cidade de Nampula
+    "MOZ|Pemba": "MOZ.002.001"  # Cidade de Pemba
+    "MOZ|Tete": "MOZ.005.001"  # Cidade de Tete
+    "MOZ|Zumbu": "MOZ.005.013"  # Zumbo
+
+# Units in the global p-codes whose boundaries differ clearly from those that the
+# source uses: at least 25% of the old unit is now in other units or at least 25% of
+# the current unit was in other units. P-codes are left blank for these. Units that
+# changed less or are not known to have changed keep their p-codes
+changed_pcodes:
+  BDI:
+    [
+      BDI.001, BDI.001.002, BDI.001.003, BDI.001.004, BDI.001.005, BDI.001.006,
+      BDI.001.007, BDI.002, BDI.002.001, BDI.002.002, BDI.002.003, BDI.002.004,
+      BDI.002.005, BDI.002.006, BDI.002.007, BDI.002.008, BDI.002.009, BDI.002.010,
+      BDI.002.011, BDI.003, BDI.003.001, BDI.003.002, BDI.003.003, BDI.003.004,
+      BDI.003.005, BDI.003.006, BDI.003.007, BDI.004, BDI.004.001, BDI.004.002,
+      BDI.004.003, BDI.004.004, BDI.004.005, BDI.004.006, BDI.004.007, BDI.004.008,
+      BDI.005, BDI.005.001, BDI.005.002, BDI.005.003, BDI.005.004, BDI.005.005,
+      BDI.005.006, BDI.005.007, BDI.005.008, BDI.005.009
+    ]
+  CAF:
+    [
+      CAF.003, CAF.006.001, CAF.007, CAF.008, CAF.010.001, CAF.010.002, CAF.012.001,
+      CAF.016.001, CAF.019.001
+    ]
+  ETH:
+    [
+      ETH.001, ETH.001.004, ETH.001.005, ETH.002.003, ETH.003.007, ETH.004.014,
+      ETH.008.009, ETH.014.003
+    ]
+  MLI:
+    [
+      MLI.001, MLI.001.001, MLI.001.002, MLI.002, MLI.002.001, MLI.002.004, MLI.003,
+      MLI.003.001, MLI.003.002, MLI.004.001, MLI.004.002, MLI.004.004, MLI.005,
+      MLI.005.001, MLI.005.003, MLI.006, MLI.006.001, MLI.006.002, MLI.006.003,
+      MLI.006.004, MLI.006.005, MLI.007.001, MLI.007.002, MLI.007.003, MLI.008.001,
+      MLI.008.003, MLI.008.004, MLI.010.001, MLI.011.001, MLI.011.002, MLI.012.001,
+      MLI.013.001, MLI.014.001, MLI.015.001, MLI.015.003, MLI.016.001, MLI.016.002,
+      MLI.017.001, MLI.017.002, MLI.018.001, MLI.019.001, MLI.019.003, MLI.020,
+      MLI.020.001
+    ]
+  MOZ:
+    [
+      MOZ.001.001, MOZ.001.004, MOZ.002.005, MOZ.002.007, MOZ.003.001, MOZ.003.017,
+      MOZ.003.020, MOZ.004.001, MOZ.004.007, MOZ.004.009, MOZ.005.001, MOZ.005.003,
+      MOZ.005.004, MOZ.006.001, MOZ.009.001, MOZ.009.004, MOZ.009.012, MOZ.009.014
+    ]
+# Changed admin 2s of which at least 25% is now in another admin 1, so the admin 1
+# p-code is also left blank
+changed_pcodes_other_admin1:
+  [
+    ETH.001.004, MLI.004.002, MLI.005.003, MLI.006.001
+  ]
+
 headers:
   - location_code
   - has_hrp

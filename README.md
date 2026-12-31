@@ -41,7 +41,7 @@ The pipeline processes each of the 3 ACLED source datasets, reading all 3 sheets
 
 6. **Reference period**: `Month` + `Year` values are parsed into ISO 8601 date strings covering the full calendar month (`reference_period_start`, `reference_period_end`).
 
-7. **P-code validation** (admin_level 2 only): admin1 and admin2 p-codes and provider names are passed to `complete_admins()` from `hdx-pipelineutils`, which cross-references the global p-code registry to validate codes, fill in canonical admin names, and record any mismatches as warnings.
+7. **P-code validation** (admin_level 2 only): admin1 and admin2 p-codes and provider names are passed to `complete_admins()` from `hdx-pipelineutils`, which cross-references the global p-code registry to validate codes, fill in canonical admin names, and record any mismatches as warnings. Places in `pcode_exclude` in the project configuration are not matched by name, so they have no p-codes unless the source p-code is valid. Countries in `matching_exceptions` are matched on names only, because the source p-codes are for other places in the global p-codes. Units in `changed_pcodes` have no p-codes, because at least 25% of their area differs between the boundaries that the source uses and the global p-codes.
 
 8. **Column renaming**: source columns are renamed to the HAPI output schema (`ISO3` → `location_code`, `Admin1` → `provider_admin1_name`, `Admin2` → `provider_admin2_name`, `Fatalities` → `fatalities`, `Events` → `events`).
 

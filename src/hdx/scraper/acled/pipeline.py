@@ -14,6 +14,8 @@ from hdx.utilities.dateparse import iso_string_from_datetime, parse_date_range
 from hdx.utilities.retriever import Retrieve
 from pandas import concat, read_excel
 
+from hdx.scraper.acled.changed_pcodes import blank_changed_pcodes
+
 logger = logging.getLogger(__name__)
 
 
@@ -35,10 +37,66 @@ class Pipeline:
 
     def get_pcodes(self) -> None:
         for admin_level in [1, 2]:
-            admin = AdminLevel(admin_level=admin_level, retriever=self._retriever)
+            admin_config = {
+                "admin_name_mappings": self._configuration["admin_name_mappings"].get(
+                    admin_level, {}
+                )
+            }
+            admin = AdminLevel(
+                admin_config, admin_level=admin_level, retriever=self._retriever
+            )
             admin.setup_from_url()
             admin.load_pcode_formats()
             self._admins.append(admin)
+
+    def match_admins(
+        self,
+        countryiso3: str,
+        provider_adm_names: list,
+        adm_codes: list,
+        adm_names: list,
+    ) -> list[str]:
+        """Populate adm_codes and adm_names in place, leaving them blank for places
+        in pcode_exclude unless the source p-code is in the global p-codes. Source
+        p-codes are ignored for countries in matching_exceptions. Clearly changed units
+        are left blank.
+
+        Args:
+            countryiso3: Country ISO3 code
+            provider_adm_names: List of provider adm names
+            adm_codes: List of adm codes
+            adm_names: List of adm names
+
+        Returns:
+            Warnings
+        """
+        if countryiso3 in self._configuration["matching_exceptions"]:
+            adm_codes[:] = [""] * len(adm_codes)
+        place = "|".join(str(x) for x in (countryiso3, *provider_adm_names))
+        if (
+            place in self._configuration["pcode_exclude"]
+            and adm_codes[-1] not in self._admins[-1].pcode_to_name
+        ):
+            warnings = [f"PCode unknown {x}->''" for x in reversed(adm_codes) if x]
+            adm_codes[:] = [""] * len(adm_codes)
+            adm_names[:] = [""] * len(adm_names)
+            return warnings
+        _, warnings = complete_admins(
+            self._admins,
+            countryiso3,
+            provider_adm_names,
+            adm_codes,
+            adm_names,
+            fuzzy_match=False,
+        )
+        blank_changed_pcodes(
+            self._configuration,
+            countryiso3,
+            2 if provider_adm_names[1] else 1,
+            adm_codes,
+            adm_names,
+        )
+        return warnings
 
     def download_data(self, current_year: int) -> None:
         for dataset_name in self._configuration["datasets"]:
@@ -139,13 +197,8 @@ class Pipeline:
                         provider_adm_names = [row["Admin1"], row["Admin2"]]
                         adm_codes = [row["Admin1 Pcode"], row["Admin2 Pcode"]]
                         adm_names = ["", ""]
-                        adm_level, warning = complete_admins(
-                            self._admins,
-                            country_iso,
-                            provider_adm_names,
-                            adm_codes,
-                            adm_names,
-                            fuzzy_match=False,
+                        warning = self.match_admins(
+                            country_iso, provider_adm_names, adm_codes, adm_names
                         )
                         for w in warning:
                             self._error_handler.add_message(
